@@ -96,18 +96,12 @@ export async function postTwoFactorAuth({
     return null;
   }
 }
-export function useAccessToken() {
-  return useQuery({
-    queryKey: ['accessToken'],
-    queryFn: fetchAccessToken,
-    retry: 1,
-  });
-}
 export function useGetCountries() {
   return useQuery({
     queryKey: ['fetchCountries'],
     queryFn: getCountries,
     retry: 1,
+    staleTime: 1000 * 60 * 60,
   });
 }
 export function useTwoFactorAuth() {

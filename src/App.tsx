@@ -21,14 +21,12 @@ function CountryCodeCard() {
   const [phone, setPhone] = useState<string>('');
   const { data, isPending, isError } = useGetCountries();
   const twoFactorAuthMutation = useTwoFactorAuth();
-  const combinedDisableState = isPending || isError || !data;
+  const combinedDisableState =
+    isPending || isError || !data || twoFactorAuthMutation.isPending;
   const phoneLength = data ? Number(data[code].phone_length) : 10;
   const overMaxPhoneLength = countNums(phone).length > phoneLength;
   const submitDisabledState =
-    combinedDisableState ||
-    !phone.length ||
-    overMaxPhoneLength ||
-    twoFactorAuthMutation.isPending;
+    combinedDisableState || !phone.length || overMaxPhoneLength;
 
   async function handleSubmit() {
     if (phoneLength !== countNums(phone).length) {
