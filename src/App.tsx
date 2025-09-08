@@ -44,6 +44,13 @@ function CountryCodeCard() {
     setPhone('');
   }
   function handlePhoneKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
+    if (e.key === 'Enter') {
+      if (!phone.length || overMaxPhoneLength) {
+        return;
+      }
+      handleSubmit();
+      return;
+    }
     const val = phone[phone.length - 1];
     if (e.key === 'Backspace' && val === ')') {
       setPhone(phone.slice(0, phone.length - 1));
