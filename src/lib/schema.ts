@@ -267,13 +267,8 @@ export interface IPostTwoFactorAuth {
   phone_number: number;
   country_id: number;
 }
-export interface IPostTwoFactorAuthResponse {
-  phone_number: string;
-  country_id: string;
-}
 
 export const ZCountryCodeRecord = z.record(ZCountryKeys, ZCountryCodeObject);
-export type TCountryCodeObject = z.infer<typeof ZCountryCodeObject>;
 export type TCountryCodeRecord = z.infer<typeof ZCountryCodeRecord>;
 export type TCountryKeys = z.infer<typeof ZCountryKeys>;
 export type TTwoFactorAuth = z.infer<typeof ZTwoFactorAuth>;
